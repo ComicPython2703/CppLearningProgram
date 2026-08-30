@@ -1,73 +1,82 @@
 #include <iostream>
 using namespace std;
 
-// 极简栈类：固定大小，无扩容，只保留核心功能
-class SimpleStack {
+// ����ջ�ࣺ�̶���С�������ݣ�ֻ�������Ĺ���
+class SimpleStack
+{
 private:
-    int arr[5];  // 静态数组，固定容量5
-    int topIdx;  // 栈顶索引：-1=空栈，0~4=栈顶位置
+    int arr[5]; // ��̬���飬�̶�����5
+    int topIdx; // ջ��������-1=��ջ��0~4=ջ��λ��
 
 public:
-    // 构造函数：初始化空栈
-    SimpleStack() {
-        topIdx = -1; // 初始栈空
+    // ���캯������ʼ����ջ
+    SimpleStack()
+    {
+        topIdx = -1; // ��ʼջ��
     }
 
-    // 1. 入栈（压栈）：只能从栈顶加元素
-    void push(int value) {
-        // 检查栈是否已满（栈顶索引到数组最后一位）
-        if (topIdx == 4) { // 数组大小5，索引0~4
-            cout << "栈满！无法入栈：" << value << endl;
+    // 1. ��ջ��ѹջ����ֻ�ܴ�ջ����Ԫ��
+    void push(int value)
+    {
+        // ���ջ�Ƿ�������ջ���������������һλ��
+        if (topIdx == 4)
+        { // �����С5������0~4
+            cout << "ջ�����޷���ջ��" << value << endl;
             return;
         }
-        topIdx++;          // 栈顶索引上移
-        arr[topIdx] = value; // 元素放入栈顶
-        cout << "入栈：" << value << endl;
+        topIdx++;            // ջ����������
+        arr[topIdx] = value; // Ԫ�ط���ջ��
+        cout << "��ջ��" << value << endl;
     }
 
-    // 2. 出栈（弹栈）：只能从栈顶删元素
-    void pop() {
-        // 检查栈是否为空
-        if (topIdx == -1) {
-            cout << "栈空！无法出栈" << endl;
+    // 2. ��ջ����ջ����ֻ�ܴ�ջ��ɾԪ��
+    void pop()
+    {
+        // ���ջ�Ƿ�Ϊ��
+        if (topIdx == -1)
+        {
+            cout << "ջ�գ��޷���ջ" << endl;
             return;
         }
-        cout << "出栈：" << arr[topIdx] << endl;
-        topIdx--; // 栈顶索引下移（逻辑删除，无需清空数据）
+        cout << "��ջ��" << arr[topIdx] << endl;
+        topIdx--; // ջ���������ƣ��߼�ɾ��������������ݣ�
     }
 
-    // 3. 查看栈顶元素（不删除）
-    void peek() {
-        if (topIdx == -1) {
-            cout << "栈空！无栈顶元素" << endl;
+    // 3. �鿴ջ��Ԫ�أ���ɾ����
+    void peek()
+    {
+        if (topIdx == -1)
+        {
+            cout << "ջ�գ���ջ��Ԫ��" << endl;
             return;
         }
-        cout << "栈顶元素：" << arr[topIdx] << endl;
+        cout << "ջ��Ԫ�أ�" << arr[topIdx] << endl;
     }
 };
 
-// 测试极简栈
-int main() {
+// ���Լ���ջ
+int main()
+{
     SimpleStack stack;
 
-    // 入栈测试（超过5个会提示栈满）
+    // ��ջ���ԣ�����5������ʾջ����
     stack.push(1);
     stack.push(2);
     stack.push(3);
     stack.push(4);
     stack.push(5);
-    stack.push(6); // 栈满，无法入栈
+    stack.push(6); // ջ�����޷���ջ
 
-    // 查看栈顶
-    stack.peek(); // 输出5
+    // �鿴ջ��
+    stack.peek(); // ���5
 
-    // 出栈测试（清空后再出栈会提示栈空）
+    // ��ջ���ԣ���պ��ٳ�ջ����ʾջ�գ�
     stack.pop(); // 5
     stack.pop(); // 4
     stack.pop(); // 3
     stack.pop(); // 2
     stack.pop(); // 1
-    stack.pop(); // 栈空
+    stack.pop(); // ջ��
 
     return 0;
 }

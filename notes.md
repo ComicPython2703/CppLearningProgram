@@ -13,7 +13,7 @@
 - `;` 语句结束符,大多数语句末尾需要加分号(函数定义、控制结构的大括号后不加)
 
 > [!IMPORTANT]
-> 必须区分字符和字符串,否则会出现 [warning] character constant too long for its type
+> 必须区分字符和字符串,否则会出现 [!WARNING] character constant too long for its type
 
 ```python
 # 示例 python 代码,和 C++ 对比可以发现 C++ 要复杂许多
@@ -179,8 +179,8 @@ int main()
 - `case` 匹配值,如果表达式等于该值,则执行其后代码
 - `break` 跳出 `switch` 结构,防止继续执行后续分支
 
+> [!IMPORTANT]
 > **`switch` 括号中的表达式必须是整型、枚举或可隐式转换为整型的类型,`case` 后面必须是常量表达式**
-> ?
 > **每个 `case` 执行完后通常需要 `break;`,否则会继续执行下一个 `case` 的代码(“穿透”)**
 
 示例代码如下:
@@ -275,6 +275,7 @@ for (int i = 100; i >= 0; i--) {
 下标:  0  1  2  3  4  5  6
 ```
 
+> [!IMPORTANT]
 > **数组名不能使用 C++ 保留关键字**  
 > **元素个数不能超过 `[长度]` 定义的值**
 
@@ -382,6 +383,7 @@ int add(int a, int b) {
 
 使用 `return <返回类型>` 返回 `值`
 
+> [!IMPORTANT]
 > **只有 `void` 类型的函数无需返回任意值** **其他类型的函数必须返回一个值**
 
 #### 接收返回值
@@ -491,7 +493,7 @@ p2->next = p2->next->next;
 
 ### 添加
 
-> [WARNING]
+> [!WARNING]
 > 部分内容需要修正
 
 #### 头部插入
@@ -674,7 +676,7 @@ int* bad() {
 
 ### string 库
 
->[IMPORTANT]
+>[!IMPORTANT]
 > **在没有对字符串操作(如增删改)的情况下不建议导入此库**
 
 ```cpp
@@ -797,6 +799,7 @@ int main() {
 ```
 
 - `push_back()` 在数组尾部添加一个元素
+- ``
 - `empty()` 判断是否为空
 - `size()` 返回元素个数
 
@@ -879,6 +882,7 @@ struct tm
 
 #### 输出当前时间
 
+> [!IMPORTANT]
 > **输出前请先获取当前时间戳,见上述** **本段代码只展示其核心内容**
 
 ##### Windows 平台
@@ -930,5 +934,6 @@ int main()
 在这段代码,Windows 和 Linux 主要区别是`localtime_`后面接的字母.
 windows 是`s`,linux 是`r`
 
-> [WARN] >**注意: 此代码输出的时间格式中,如果月份,日期,小时,分钟,秒是单位数,不会补零**
+> [!WARNING]
+> **注意: 此代码输出的时间格式中,如果月份,日期,小时,分钟,秒是单位数,不会补零**
 > 如需补零格式,需要添加`iomanip`头文件和`setw`/`setfill`格式化控制

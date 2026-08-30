@@ -102,9 +102,9 @@ int main ()
     }
 
     // 指针 数组
-    const int MAX_01 = 3; // 定义 max 最大值
-    int  var_03[MAX_01] = {10, 100, 200}; // 定义数组 var03
-    int *ptr_03[MAX_01]; // 
+    const int MAX_01 = 3;
+    int  var_03[MAX_01] = {10, 100, 200};
+    int *ptr_03[MAX_01];
 
     for (int i = 0; i < MAX_01; i++)
     {
